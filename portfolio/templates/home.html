@@ -1,0 +1,59 @@
+<!-- FILE: portfolio/templates/home.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="hero">
+
+    <h1>Hello I'm Punitha</h1>
+
+    <p class="mt-3">
+        Python Developer | React Learner | IoT Engineer
+    </p>
+
+</div>
+
+<h2 class="mb-4">My Projects</h2>
+
+<div class="row">
+
+{% for project in projects %}
+
+<div class="col-lg-4 col-md-6 col-sm-12">
+
+    <div class="card p-3 mb-4">
+
+        {% if project.image %}
+        <img src="{{ project.image.url }}">
+        {% endif %}
+
+        <h3 class="mt-3">
+            {{ project.title }}
+        </h3>
+
+        <p>
+            {{ project.description }}
+        </p>
+
+        <a href="{{ project.github }}"
+           target="_blank"
+           class="btn btn-custom">
+           GitHub
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<footer>
+
+    © 2026 My Portfolio Website
+
+</footer>
+
+{% endblock %}
